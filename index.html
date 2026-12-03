@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Online Food Ordering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <h1 class="logo">🍔 Foodie</h1>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="cart-button" onclick="toggleCart()">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Delicious Food Delivered To You!</h2>
+            <p>Fresh, tasty and affordable food at your fingertips.</p>
+            <a href="#menu" class="main-button">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <h2>Our Delicious Menu</h2>
+        <p class="subtitle">Choose your favourite food!</p>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search food..."
+        >
+
+        <div id="food-container" class="food-container">
+            <!-- Food items are added using JavaScript -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <h2>About Foodie</h2>
+        <p>
+            Foodie is a simple online food ordering website.
+            We bring your favourite meals closer to you.
+            Enjoy delicious food with a simple ordering experience!
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <h2>Contact Us</h2>
+        <p>Email: foodie@example.com</p>
+        <p>Phone: +91 98765 43210</p>
+    </section>
+
+    <!-- Shopping Cart -->
+    <div id="cart-panel" class="cart-panel hidden">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button onclick="toggleCart()">✖</button>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <h3>Total: ₹<span id="cart-total">0</span></h3>
+
+        <button class="checkout-button" onclick="openCheckout()">
+            Proceed to Checkout
+        </button>
+    </div>
+
+    <!-- Checkout Form -->
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeCheckout()">✖</button>
+
+            <h2>Checkout</h2>
+
+            <form id="checkout-form">
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="Phone Number"
+                    pattern="[0-9]{10}"
+                    required
+                >
+
+                <textarea
+                    id="customer-address"
+                    placeholder="Delivery Address"
+                    required
+                ></textarea>
+
+                <button type="submit" class="checkout-button">
+                    Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation -->
+    <div id="confirmation" class="confirmation hidden">
+        <div class="confirmation-content">
+            <h2>🎉 Order Placed!</h2>
+            <p id="order-message"></p>
+            <button onclick="closeConfirmation()">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Foodie. All Rights Reserved.</p>
+        <p>Made with ❤️ using HTML, CSS and JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
